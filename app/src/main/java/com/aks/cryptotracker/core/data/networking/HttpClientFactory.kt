@@ -2,6 +2,9 @@ package com.aks.cryptotracker.core.data.networking
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.providers.BearerTokens
+import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.ANDROID
@@ -14,8 +17,8 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 object HttpClientFactory {
-    
-    fun create(engine: HttpClientEngine): HttpClient {
+
+    fun create(engine: HttpClientEngine, accessToken: String): HttpClient {
         return HttpClient(engine) {
             install(Logging) {
                 level = LogLevel.ALL
@@ -27,6 +30,11 @@ object HttpClientFactory {
                         ignoreUnknownKeys = true
                     }
                 )
+            }
+            install(Auth) {
+                bearer {
+                    loadTokens { BearerTokens(accessToken, "") }
+                }
             }
             defaultRequest {
                 contentType(ContentType.Application.Json)

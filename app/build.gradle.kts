@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -6,14 +8,20 @@ plugins {
 }
 
 
+val localProperties = Properties()
+rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()
+    ?.use(localProperties::load)
+val apiToken = localProperties["API_TOKEN"]?.toString() ?: ""
+val apiBaseUrl = localProperties["API_BASE_URL"]?.toString() ?: ""
+
 android {
     namespace = "com.aks.cryptotracker"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.aks.cryptotracker"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -25,7 +33,8 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"https://api.coincap.io/v2\"")
+            buildConfigField("String", "BASE_URL", "\"$apiBaseUrl\"")
+            buildConfigField("String", "API_TOKEN", "\"$apiToken\"")
         }
         release {
             isMinifyEnabled = false
@@ -33,8 +42,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-
-            buildConfigField("String", "BASE_URL", "\"https://api.coincap.io/v2\"")
+            buildConfigField("String", "BASE_URL", "\"$apiBaseUrl\"")
+            buildConfigField("String", "API_TOKEN", "\"$apiToken\"")
         }
     }
     compileOptions {
