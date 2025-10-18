@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aks.cryptotracker.core.presentation.util.ObserveAsEvents
 import com.aks.cryptotracker.core.presentation.util.toString
+import com.aks.cryptotracker.crypto.presentation.coin_detail.CoinDetailScreen
 import com.aks.cryptotracker.crypto.presentation.coin_list.CoinListEvent
 import com.aks.cryptotracker.crypto.presentation.coin_list.CoinListScreen
 import com.aks.cryptotracker.crypto.presentation.coin_list.CoinListViewModel
@@ -41,10 +42,23 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
-                    CoinListScreen(
-                        state = state,
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    when {
+                        state.selectedCoin != null -> {
+                            CoinDetailScreen(
+                                state,
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+
+                        else -> {
+                            CoinListScreen(
+                                state = state,
+                                onAction = viewModel::onAction,
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                    }
+
                 }
             }
         }
