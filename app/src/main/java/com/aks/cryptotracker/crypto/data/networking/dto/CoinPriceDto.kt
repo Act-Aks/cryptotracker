@@ -4,7 +4,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CoinPriceDto(
+    val circulatingSupply: Int,
     val priceUsd: Double,
-    val dateTime: Long
-
+    val time: Long,
+    val date: String,
 )

@@ -23,7 +23,7 @@ fun CoinPriceDto.toCoinPrice(): CoinPrice {
     return CoinPrice(
         priceUsd = priceUsd,
         dateTime = Instant
-            .ofEpochMilli(dateTime)
-            .atZone(ZoneId.of("UTC"))
+            .ofEpochMilli(time)
+            .atZone(ZoneId.systemDefault()),
     )
 }
